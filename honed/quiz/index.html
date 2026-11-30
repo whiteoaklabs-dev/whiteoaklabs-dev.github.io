@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+  <title>Find My First Mission | HONED Habit Quiz</title>
+  <meta name="description" content="Answer three questions to find one small habit, a time to do it and a printable 7 day checklist. Your answers stay in your browser.">
+  <link rel="canonical" href="https://whiteoaklabs-dev.github.io/honed/quiz/">
+  <meta name="theme-color" content="#faf8f3">
+  <link rel="icon" href="../img/icon.webp" type="image/webp">
+  <link rel="stylesheet" href="../style.css">
+  <script src="quiz.js" defer></script>
+</head>
+<body class="quiz-page">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="masthead shell">
+    <a class="brand" href="/honed/" aria-label="HONED home">
+      <img src="../img/icon.webp" alt="" width="36" height="36">
+      HONED
+    </a>
+    <nav aria-label="Main navigation">
+      <a href="/honed/">About HONED</a>
+    </nav>
+  </header>
+
+  <main id="main" class="shell quiz-layout" tabindex="-1">
+    <div class="quiz-intro">
+      <p class="eyebrow">Free habit quiz</p>
+      <h1>Find your first mission<span class="accent">.</span></h1>
+      <p class="intro">Answer three questions to get one small habit and a checklist for your first week.</p>
+      <p class="quiz-privacy">Your answers stay in your browser.</p>
+    </div>
+
+    <noscript><p class="quiz-panel">Turn on JavaScript to use the quiz.</p></noscript>
+    <form class="quiz-panel" id="mission-quiz" autocomplete="off" hidden>
+      <fieldset>
+        <legend>What do you want to build?</legend>
+        <div class="choices">
+          <label><input type="radio" name="goal" value="move" required> Move more</label>
+          <label><input type="radio" name="goal" value="read"> Read more</label>
+          <label><input type="radio" name="goal" value="calm"> Feel calmer</label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>How much time can you spare?</legend>
+        <div class="choices">
+          <label><input type="radio" name="minutes" value="1" required> 1 minute</label>
+          <label><input type="radio" name="minutes" value="5"> 5 minutes</label>
+          <label><input type="radio" name="minutes" value="10"> 10 minutes</label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>When can you do it?</legend>
+        <div class="choices">
+          <label><input type="radio" name="cue" value="morning" required> In the morning</label>
+          <label><input type="radio" name="cue" value="midday"> At midday</label>
+          <label><input type="radio" name="cue" value="evening"> In the evening</label>
+        </div>
+      </fieldset>
+
+      <button class="button button-primary quiz-submit" type="submit">Show my mission <span aria-hidden="true">→</span></button>
+    </form>
+
+    <section class="quiz-panel quiz-result" id="quiz-result" aria-labelledby="mission-heading" hidden>
+      <div class="result-content">
+        <p class="eyebrow">Your first mission</p>
+        <h2 id="mission-heading" tabindex="-1"></h2>
+        <p class="time-cue" id="time-cue"></p>
+
+        <fieldset class="checklist">
+          <legend>7 day checklist</legend>
+          <p>Check a box each day you finish your mission.</p>
+          <div class="checklist-days">
+            <label><input type="checkbox"> Day 1</label>
+            <label><input type="checkbox"> Day 2</label>
+            <label><input type="checkbox"> Day 3</label>
+            <label><input type="checkbox"> Day 4</label>
+            <label><input type="checkbox"> Day 5</label>
+            <label><input type="checkbox"> Day 6</label>
+            <label><input type="checkbox"> Day 7</label>
+          </div>
+        </fieldset>
+      </div>
+
+      <div class="result-actions">
+        <button class="button button-primary" id="print-plan" type="button">Print checklist</button>
+        <button class="button button-secondary" id="edit-answers" type="button">Change my answers</button>
+      </div>
+      <div class="result-app">
+        <a href="https://apps.apple.com/app/id6821425408">Get HONED for iPhone <span aria-hidden="true">↗</span></a>
+        <p>Free to download. Subscription required after setup.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer shell">
+    <a class="footer-company" href="/">White Oak Labs</a>
+    <nav aria-label="Legal">
+      <a href="/ascend/privacy.html">Privacy Policy</a>
+      <a href="/ascend/terms.html">Terms of Use</a>
+    </nav>
+  </footer>
+</body>
+</html>
