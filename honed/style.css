@@ -519,6 +519,7 @@ fieldset {
 
   .included { margin-top: 32px; }
   .included-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .faq-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .included-list div { padding: 14px 17px; }
 
   .pricing {
