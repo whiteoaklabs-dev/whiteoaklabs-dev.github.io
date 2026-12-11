@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Join me on Stake</title>
+<meta name="robots" content="noindex">
 <meta property="og:title" content="You're invited to Stake">
 <meta property="og:description" content="Build a daily habit with a friend on Stake.">
 <style>
@@ -22,30 +23,35 @@
   .copy-status { min-height:1.5em; font-size:14px; margin:0; }
   [hidden] { display:none; }
   :focus-visible { outline:2px solid #237359; outline-offset:3px; }
-  small { color:var(--muted); }
-  ol { text-align:left; color:var(--muted); line-height:1.6; padding-left:20px; margin:24px 0; }
+  .invite-steps { margin-top:28px; }
+  .invite-steps p { margin:0 0 12px; }
+  .manual-entry { text-align:left; background:#fff; border:1px solid #e2e5e3; border-radius:12px; padding:14px; }
+  #missing-code { margin:24px 0 12px; }
+  .back { display:inline-flex; align-items:center; min-height:44px; color:var(--ink); }
 </style>
 </head>
 <body>
 <main>
-  <div class="logo">✓✓</div>
-  <h1>You've been invited</h1>
+  <div class="logo" aria-hidden="true">✓✓</div>
+  <h1>You've been invited to Stake</h1>
   <p>Build a daily habit together and see when your friend checks in.</p>
 
-  <a class="btn primary" id="open" href="#" hidden>Open in Stake</a>
-  <a class="btn secondary" id="get" href="https://apps.apple.com/app/id6821068983">Get Stake</a>
+  <a class="btn primary" id="get" href="https://apps.apple.com/app/id6821068983">Get Stake</a>
+  <a class="btn secondary" id="open" href="#" hidden>Open in Stake</a>
 
-  <ol>
-    <li>Get Stake and sign in.</li>
-    <li>Come back and tap <b>Open in Stake</b>, or enter this code in Friends:</li>
-  </ol>
-  <div class="code" id="code">------</div>
-  <button class="copy" id="copy" type="button" hidden>Copy invite code</button>
-  <p class="copy-status" id="copy-status" role="status"></p>
-  <small>You'll be connected automatically.</small>
+  <section id="invite-steps" class="invite-steps" aria-label="How to join" hidden>
+    <p>New to Stake? Download the app, sign in, then come back to this link and tap <strong>Open in Stake</strong>.</p>
+    <div class="code" id="code" aria-label="Invite code"></div>
+    <button class="copy" id="copy" type="button">Copy invite code</button>
+    <p class="copy-status" id="copy-status" role="status"></p>
+    <p class="manual-entry">To use the code in Stake, go to <strong>Friends</strong>, tap <strong>Have an invite code?</strong>, paste or enter the code, then tap <strong>Connect</strong>.</p>
+  </section>
+
+  <p id="missing-code">Ask your friend to resend their invite link or share their six-character code.</p>
+  <a class="back" href="../">Learn about Stake</a>
 </main>
 <script>
-  const code = (new URLSearchParams(location.search).get("c") || "").toUpperCase().replace(/[^A-Z0-9]/g, "");
+  const code = (new URLSearchParams(location.search).get("c") || "").toUpperCase().replace(/[\s-]/g, "");
   const codeLabel = document.getElementById("code");
   const openLink = document.getElementById("open");
   const copyButton = document.getElementById("copy");
@@ -69,11 +75,12 @@
     }
   }
 
-  if (code) {
+  if (/^[A-Z0-9]{6}$/.test(code)) {
+    document.getElementById("missing-code").hidden = true;
+    document.getElementById("invite-steps").hidden = false;
     codeLabel.textContent = code;
     openLink.href = "stake://join?c=" + encodeURIComponent(code);
     openLink.hidden = false;
-    copyButton.hidden = false;
     copyButton.addEventListener("click", async () => {
       let copied;
       try {
