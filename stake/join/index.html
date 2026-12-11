@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Join me on Stake</title>
-<meta property="og:title" content="You've been challenged on Stake">
-<meta property="og:description" content="Daily goals with a friend. Miss a day, you owe.">
+<meta property="og:title" content="You're invited to Stake">
+<meta property="og:description" content="Build a daily habit with a friend on Stake.">
 <style>
   :root { --green:#389E7A; --ink:#1c1f1e; --muted:#6b716f; --bg:#f6f7f5; }
   * { box-sizing:border-box; }
@@ -15,9 +15,13 @@
   h1 { font-size:28px; margin:24px 0 8px; }
   p { color:var(--muted); line-height:1.5; margin:0 0 24px; }
   .btn { display:block; padding:16px; border-radius:14px; font-weight:600; font-size:17px; text-decoration:none; margin-bottom:12px; }
-  .primary { background:var(--green); color:#fff; }
+  .primary { background:#237359; color:#fff; }
   .secondary { background:#fff; color:var(--ink); border:1px solid #e2e5e3; }
   .code { font:600 28px ui-monospace,Menlo,monospace; letter-spacing:6px; background:#fff; border:1px dashed #cfd5d2; border-radius:12px; padding:14px; margin:8px 0 6px; }
+  .copy { font:inherit; font-weight:600; border:1px solid #cfd5d2; border-radius:10px; background:#fff; color:var(--ink); min-height:44px; padding:8px 16px; margin:10px 0 4px; cursor:pointer; }
+  .copy-status { min-height:1.5em; font-size:14px; margin:0; }
+  [hidden] { display:none; }
+  :focus-visible { outline:2px solid #237359; outline-offset:3px; }
   small { color:var(--muted); }
   ol { text-align:left; color:var(--muted); line-height:1.6; padding-left:20px; margin:24px 0; }
 </style>
@@ -25,27 +29,62 @@
 <body>
 <main>
   <div class="logo">✓✓</div>
-  <h1>You've been challenged</h1>
-  <p>Stake is daily goals with a friend. Check in with a photo each day. Miss a day, you owe.</p>
+  <h1>You've been invited</h1>
+  <p>Build a daily habit together and see when your friend checks in.</p>
 
-  <a class="btn primary" id="open" href="#">Open in Stake</a>
-  <a class="btn secondary" id="get" href="#">Get Stake</a>
+  <a class="btn primary" id="open" href="#" hidden>Open in Stake</a>
+  <a class="btn secondary" id="get" href="https://apps.apple.com/app/id6821068983">Get Stake</a>
 
   <ol>
     <li>Get Stake and sign in.</li>
     <li>Come back and tap <b>Open in Stake</b>, or enter this code in Friends:</li>
   </ol>
   <div class="code" id="code">------</div>
+  <button class="copy" id="copy" type="button" hidden>Copy invite code</button>
+  <p class="copy-status" id="copy-status" role="status"></p>
   <small>You'll be connected automatically.</small>
 </main>
 <script>
-  // Download link: TestFlight until launch, then https://apps.apple.com/app/id6821068983
-  var DOWNLOAD_URL = "https://testflight.apple.com/join/MsgrDrgV";
-  var code = (new URLSearchParams(location.search).get("c") || "").toUpperCase().replace(/[^A-Z0-9]/g, "");
-  document.getElementById("code").textContent = code || "------";
-  document.getElementById("open").href = "stake://join?c=" + encodeURIComponent(code);
-  document.getElementById("get").href = DOWNLOAD_URL;
-  if (!code) { document.getElementById("open").style.display = "none"; }
+  const code = (new URLSearchParams(location.search).get("c") || "").toUpperCase().replace(/[^A-Z0-9]/g, "");
+  const codeLabel = document.getElementById("code");
+  const openLink = document.getElementById("open");
+  const copyButton = document.getElementById("copy");
+  const copyStatus = document.getElementById("copy-status");
+
+  function copyWithSelection(text) {
+    const field = document.createElement("textarea");
+    field.value = text;
+    field.readOnly = true;
+    field.style.cssText = "position:fixed;top:0;left:0;opacity:0;font-size:16px";
+    document.body.append(field);
+    try {
+      field.select();
+      field.setSelectionRange(0, text.length);
+      return document.execCommand("copy");
+    } catch {
+      return false;
+    } finally {
+      field.remove();
+      copyButton.focus();
+    }
+  }
+
+  if (code) {
+    codeLabel.textContent = code;
+    openLink.href = "stake://join?c=" + encodeURIComponent(code);
+    openLink.hidden = false;
+    copyButton.hidden = false;
+    copyButton.addEventListener("click", async () => {
+      let copied;
+      try {
+        await navigator.clipboard.writeText(code);
+        copied = true;
+      } catch {
+        copied = copyWithSelection(code);
+      }
+      copyStatus.textContent = copied ? "Copied" : "Select the invite code to copy it manually.";
+    });
+  }
 </script>
 </body>
 </html>
