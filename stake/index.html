@@ -2,79 +2,233 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Stake — Habit Tracker With Friends</title>
-  <meta name="description" content="Build a daily habit with a friend on Stake for iPhone. Check in, see when they show up, and share a recap. Your first challenge is free.">
-  <link rel="canonical" href="https://whiteoaklabs-dev.github.io/stake/">
-  <link rel="icon" href="img/icon.webp" type="image/webp">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Stake: Habit Tracker With Friends for iPhone</title>
+  <meta name="description" content="Pick one daily habit, invite a friend, and see each other show up. Stake for iPhone starts with a 3-day free trial.">
   <meta name="apple-itunes-app" content="app-id=6821068983">
-  <meta name="theme-color" content="#f7f5ed">
+  <meta name="theme-color" content="#e6efe6">
+  <link rel="canonical" href="https://whiteoaklabs-dev.github.io/stake/">
+  <link rel="icon" href="img/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Stake">
-  <meta property="og:title" content="Stake — Habit Tracker With Friends">
-  <meta property="og:description" content="Pick a daily habit, invite a friend, and see your progress together. Your first challenge is free.">
+  <meta property="og:title" content="Build a habit with a friend">
+  <meta property="og:description" content="One small thing, every day. See each other show up. Stake for iPhone, with a 3-day free trial.">
   <meta property="og:url" content="https://whiteoaklabs-dev.github.io/stake/">
-  <meta property="og:image" content="https://whiteoaklabs-dev.github.io/stake/img/social.jpg">
+  <meta property="og:image" content="https://whiteoaklabs-dev.github.io/stake/img/share.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Stake for iPhone with a daily reading challenge and two friends’ check-ins">
-  <link rel="stylesheet" href="style.css">
+  <meta property="og:image:alt" content="Build a habit with a friend. Stake on iPhone shows two friends who both read today.">
+  <meta name="twitter:card" content="summary_large_image">
+  <script>document.documentElement.classList.add("js")</script>
+  <link rel="stylesheet" href="style.css?v=1226">
+  <script src="js/site.js?v=1226" defer></script>
+  <script src="js/share.js?v=1226" defer></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "MobileApplication",
+    "name": "Stake",
+    "description": "Build a daily habit with a friend. Check in once a day and see each other show up.",
+    "operatingSystem": "iOS 17.0 or later",
+    "applicationCategory": "LifestyleApplication",
+    "url": "https://whiteoaklabs-dev.github.io/stake/",
+    "installUrl": "https://apps.apple.com/app/id6821068983",
+    "image": "https://whiteoaklabs-dev.github.io/stake/img/apple-touch-icon.png",
+    "publisher": { "@type": "Organization", "name": "White Oak Labs", "url": "https://whiteoaklabs-dev.github.io/" },
+    "offers": [
+      { "@type": "Offer", "name": "Yearly", "price": "19.99", "priceCurrency": "USD", "description": "Per year, after a 3-day free trial" },
+      { "@type": "Offer", "name": "Monthly", "price": "2.99", "priceCurrency": "USD", "description": "Per month, after a 3-day free trial" }
+    ]
+  }
+  </script>
 </head>
-<body>
-  <header class="shell site-header">
-    <a class="brand" href="./">
-      <img src="img/icon.webp" alt="" width="38" height="38">
-      Stake
-    </a>
+<body class="home">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="check" viewBox="0 0 24 24"><path pathLength="1" d="M5 12.9l4.6 4.6L19 7.3"/></symbol>
+    <symbol id="tick" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#216147"/><path d="M7.4 12.5l3.2 3.2 6-6.9" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="logo" viewBox="236 208 552 606"><path d="M294 411l145 145 291-290" fill="none" stroke="#38947a" stroke-width="108" stroke-linecap="round" stroke-linejoin="round"/><path d="M294 611l145 145 291-290" fill="none" stroke="#141414" stroke-width="108" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="arrow" viewBox="0 0 20 20"><path d="M3.5 10h13M11 4.5l5.5 5.5-5.5 5.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="send" viewBox="0 0 20 20"><path d="M10 12.8V2.6M6.2 6 10 2.4 13.8 6M6.4 8.8H5.2A1.7 1.7 0 0 0 3.5 10.5v5.1a1.7 1.7 0 0 0 1.7 1.7h9.6a1.7 1.7 0 0 0 1.7-1.7v-5.1a1.7 1.7 0 0 0-1.7-1.7h-1.2" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  </svg>
+
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="bar">
+    <div class="wrap">
+      <a class="brand" href="./"><svg aria-hidden="true"><use href="#logo"/></svg>Stake</a>
+      <nav aria-label="Main">
+        <a href="#how">How it works</a>
+        <a href="#price">Price</a>
+        <button class="tip" type="button" aria-label="Send Stake to a friend" data-share="Want to build a daily habit together?" data-title="Stake" data-status="bar-status" hidden><svg aria-hidden="true"><use href="#send"/></svg></button><span class="bubble" id="bar-status" role="status"></span>
+        <a class="pill" href="https://apps.apple.com/app/id6821068983">Get Stake</a>
+      </nav>
+    </div>
   </header>
 
-  <main class="shell">
-    <section class="hero" aria-labelledby="hero-title">
-      <div class="hero-copy">
-        <h1 id="hero-title">Build a habit<br>with a friend.</h1>
-        <p class="intro">Pick something to do each day. Check in, see when your friend shows up, and share a recap when you finish.</p>
-        <a class="store-link" href="https://apps.apple.com/app/id6821068983">Download on the App Store <span aria-hidden="true">↗</span></a>
-        <p class="pricing">Your first challenge is free. Stake Plus is optional.</p>
-      </div>
-      <figure class="hero-preview">
-        <figcaption>Stake 1.5.7 preview</figcaption>
-        <div class="hero-image">
-          <img src="img/shared-check-in.webp" alt="Both friends have checked in for their reading challenge. One check-in includes a photo." width="640" height="1140" fetchpriority="high">
+  <main id="main">
+    <section class="hero" aria-labelledby="top-title">
+      <div class="wrap">
+        <h1 id="top-title">Build a habit with a friend.</h1>
+        <p class="lead">One small thing, every day. See each other show up.</p>
+        <div class="get" data-get>
+          <div class="get-row">
+            <a class="badge" href="https://apps.apple.com/app/id6821068983"><img src="img/app-store.svg" alt="Download on the App Store" width="168" height="56"></a>
+            <span class="scan"><img src="img/qr.svg" alt="QR code for Stake on the App Store" width="70" height="70">Scan with<br>your iPhone</span>
+          </div>
+          <p class="terms"><b>3-day free trial</b>, then $19.99&nbsp;a&nbsp;year or $2.99&nbsp;a&nbsp;month.</p>
         </div>
-      </figure>
+      </div>
+      <div class="stage">
+        <div class="phone side l" aria-hidden="true"><img src="img/calendar.webp" alt="" width="780" height="1695"></div>
+        <div class="phone"><img src="img/today-open.webp" alt="" width="780" height="1695" fetchpriority="high"><img src="img/today.webp" alt="Stake’s Today screen. You and Maya have both read 10 pages today, five days in a row." width="780" height="1695"><p class="toast" aria-hidden="true"><span class="who">M</span>Maya checked in<svg><use href="#tick"/></svg></p></div>
+        <div class="phone side r" aria-hidden="true"><img src="img/recap.webp" alt="" width="780" height="1695"></div>
+      </div>
     </section>
 
-    <section class="details" aria-label="Recaps and solo check-ins">
-      <article class="detail recap">
-        <div class="detail-copy">
-          <h2>Share the finish.</h2>
-          <p>See how many days you both checked in and share a card of your progress.</p>
+    <section class="week plays" aria-labelledby="week-title">
+      <div class="pin wrap">
+        <h2 id="week-title">Same days.<br>Side by side.</h2>
+        <div class="track" role="img" aria-label="One week. You and Maya both checked in on all seven days.">
+          <span class="track-name">You</span>
+          <div class="track-row">
+            <span class="dot" style="--n:0"><svg class="check"><use href="#check"/></svg></span>
+            <span class="dot" style="--n:2"><svg class="check"><use href="#check"/></svg></span>
+            <span class="dot" style="--n:4"><svg class="check"><use href="#check"/></svg></span>
+            <span class="dot" style="--n:6"><svg class="check"><use href="#check"/></svg></span>
+            <span class="dot" style="--n:8"><svg class="check"><use href="#check"/></svg></span>
+            <span class="dot" style="--n:10"><svg class="check"><use href="#check"/></svg></span>
+            <span class="dot" style="--n:12"><svg class="check"><use href="#check"/></svg></span>
+          </div>
+          <span class="track-name">Maya</span>
+          <div class="track-row">
+            <span class="dot" style="--n:1"><svg class="check"><use href="#check"/></svg></span>
+            <span class="dot" style="--n:3"><svg class="check"><use href="#check"/></svg></span>
+            <span class="dot" style="--n:5"><svg class="check"><use href="#check"/></svg></span>
+            <span class="dot" style="--n:7"><svg class="check"><use href="#check"/></svg></span>
+            <span class="dot" style="--n:9"><svg class="check"><use href="#check"/></svg></span>
+            <span class="dot" style="--n:11"><svg class="check"><use href="#check"/></svg></span>
+            <span class="dot" style="--n:13"><svg class="check"><use href="#check"/></svg></span>
+          </div>
         </div>
-        <img src="img/recap.webp" alt="A finished reading challenge with seven completed days for each friend and a button to share the recap." width="480" height="1043" loading="lazy" decoding="async">
-      </article>
-      <article class="detail solo">
-        <div class="detail-copy">
-          <h2>Start on your own.</h2>
-          <p>With Stake 1.5.7, you can start solo and invite a friend later. Photos are optional when you check in.</p>
-        </div>
-        <img src="img/solo.webp" alt="A completed solo check-in and an option to invite a friend later." width="480" height="1043" loading="lazy" decoding="async">
-      </article>
-    </section>
-    <section class="plan-strip" aria-labelledby="reading-plan">
-      <div>
-        <h2 id="reading-plan">Read 10 pages a day with a friend.</h2>
-        <p>Pick a book each and check in for seven days.</p>
+        <p class="together">7 days together</p>
       </div>
-      <a class="text-link" href="reading-challenge/">See the seven-day reading challenge <span aria-hidden="true">→</span></a>
+    </section>
+
+    <section class="wrap" id="how" aria-label="How it works">
+      <div class="stack">
+        <article class="card c1" style="--i:0">
+          <div><h2>Pick one habit.</h2><p>Read, walk, stretch. Anything daily.</p></div>
+          <div class="phone"><img src="img/start.webp" alt="Six ready-made habits to start with one tap, from reading 10 pages to being in bed by 11." width="780" height="1695" loading="lazy" decoding="async"></div>
+        </article>
+        <article class="card c2" style="--i:1">
+          <div><h2>Check in with a tap.</h2><p>Add a photo if you like.</p></div>
+          <div class="phone"><img src="img/checkin.webp" alt="A saved check-in. The card says you and Maya both showed up." width="780" height="1695" loading="lazy" decoding="async"></div>
+        </article>
+        <article class="card c3" style="--i:2">
+          <div><h2>See them show up.</h2><p>Their day sits right next to yours.</p></div>
+          <div class="phone"><img src="img/friend.webp" alt="A shared habit with your check-in and Maya’s photo from the same day." width="780" height="1695" loading="lazy" decoding="async"></div>
+        </article>
+        <article class="card c4" style="--i:3">
+          <div><h2>Share the finish.</h2><p>A recap worth sending.</p></div>
+          <div class="phone"><img src="img/share-card.webp" alt="A card that says 7 of 7 days, ready to share." width="780" height="1695" loading="lazy" decoding="async"></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="invite" aria-labelledby="invite-title">
+      <div class="wrap">
+        <div class="seen">
+          <h2 id="invite-title">Bring a friend.</h2>
+          <p class="lead">Send a link. They tap it, and you’re in the same habit.</p>
+          <button class="btn" type="button" data-share="Want to build a daily habit together?" data-title="Stake" data-status="share-status" hidden><svg aria-hidden="true"><use href="#send"/></svg>Send Stake to a friend</button>
+          <p class="status" id="share-status" role="status"></p>
+        </div>
+        <figure class="seen"><img src="img/invite.webp" alt="An invite in Stake, with a code, a link and a button to send it." width="1000" height="887" loading="lazy" decoding="async"></figure>
+      </div>
+    </section>
+
+    <section class="ideas" aria-labelledby="ideas-title">
+      <h2 id="ideas-title" class="seen">Start small.</h2>
+      <div class="drifts">
+        <ul class="drift">
+          <li>Read 10 pages</li><li>10,000 steps</li><li>Hit the gym</li><li>Drink 8 glasses of water</li><li>Journal before bed</li><li>Walk the dog</li><li>No soda</li><li>Make your bed</li>
+          <li aria-hidden="true">Read 10 pages</li><li aria-hidden="true">10,000 steps</li><li aria-hidden="true">Hit the gym</li><li aria-hidden="true">Drink 8 glasses of water</li><li aria-hidden="true">Journal before bed</li><li aria-hidden="true">Walk the dog</li><li aria-hidden="true">No soda</li><li aria-hidden="true">Make your bed</li>
+        </ul>
+        <ul class="drift back">
+          <li>Meditate 10 minutes</li><li>In bed by 11pm</li><li>Morning walk</li><li>Screen time under 2 hours</li><li>Stretch for 10 minutes</li><li>Cook dinner at home</li><li>Call a family member</li><li>Floss</li>
+          <li aria-hidden="true">Meditate 10 minutes</li><li aria-hidden="true">In bed by 11pm</li><li aria-hidden="true">Morning walk</li><li aria-hidden="true">Screen time under 2 hours</li><li aria-hidden="true">Stretch for 10 minutes</li><li aria-hidden="true">Cook dinner at home</li><li aria-hidden="true">Call a family member</li><li aria-hidden="true">Floss</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="price" id="price" aria-labelledby="price-title">
+      <div class="wrap">
+        <h2 id="price-title">Three days free.<br>Then keep going.</h2>
+        <p class="lead">Everything is included.</p>
+        <dl class="plans seen">
+          <div class="plan best"><dt>Yearly<span>Save 44%</span><small>3-day free trial</small></dt><dd>$19.99<small>a year</small></dd></div>
+          <div class="plan"><dt>Monthly<small>3-day free trial</small></dt><dd>$2.99<small>a month</small></dd></div>
+        </dl>
+        <ul class="has seen">
+          <li><svg aria-hidden="true"><use href="#tick"/></svg>Every habit and friend you want</li>
+          <li><svg aria-hidden="true"><use href="#tick"/></svg>Streaks, photos and full history</li>
+          <li><svg aria-hidden="true"><use href="#tick"/></svg>Recaps to share</li>
+        </ul>
+        <div class="get" data-get>
+          <a class="badge" href="https://apps.apple.com/app/id6821068983"><img src="img/app-store.svg" alt="Download on the App Store" width="168" height="56" loading="lazy"></a>
+        </div>
+        <p class="fine">The free trial is for new subscribers. After it, your plan renews automatically until you cancel in your iPhone’s Settings. Prices are in US dollars and can differ by country.</p>
+      </div>
+    </section>
+
+    <section class="faq" aria-labelledby="faq-title">
+      <div class="wrap">
+        <h2 id="faq-title">Good to know</h2>
+        <div>
+          <details name="faq"><summary>Can I start on my own?</summary><p>Yes. Start today and invite a friend whenever you like.</p></details>
+          <details name="faq"><summary>Does my friend need Stake too?</summary><p>Yes, on their own iPhone. Each person has their own subscription, and new subscribers start with the free trial.</p></details>
+          <details name="faq"><summary>Do I have to post photos?</summary><p>No. Photos are optional, and only the friend in that habit can see them.</p></details>
+          <details name="faq"><summary>What if I miss a day?</summary><p>Tomorrow is a fresh start. The days you showed up still count.</p></details>
+          <details name="faq"><summary>How do I cancel?</summary><p>On your iPhone, open Settings, tap your name, then Subscriptions. Cancel at least a day before the trial ends and you won’t be charged.</p></details>
+          <details name="faq"><summary>Which phones does it work on?</summary><p>iPhone with iOS 17 or later.</p></details>
+        </div>
+        <a class="strip" href="reading-challenge/">
+          <span><b>Read 10 pages a day, together.</b><span class="quiet">A seven-day plan to start with.</span></span>
+          <span class="go">See the plan<svg aria-hidden="true"><use href="#arrow"/></svg></span>
+        </a>
+      </div>
+    </section>
+
+    <section class="last" aria-labelledby="last-title">
+      <div class="wrap">
+        <div class="plays"><svg class="mark" viewBox="236 208 552 606" aria-hidden="true"><path pathLength="1" style="--n:0" stroke="#a1d6b5" d="M294 411l145 145 291-290"/><path pathLength="1" style="--n:5" stroke="#fffdf6" d="M294 611l145 145 291-290"/></svg></div>
+        <h2 id="last-title">Day one is today.</h2>
+        <div class="get" data-get>
+          <div class="get-row">
+            <a class="badge" href="https://apps.apple.com/app/id6821068983"><img src="img/app-store-white.svg" alt="Download on the App Store" width="168" height="56" loading="lazy"></a>
+            <span class="scan"><img src="img/qr.svg" alt="QR code for Stake on the App Store" width="70" height="70" loading="lazy">Scan with<br>your iPhone</span>
+          </div>
+          <p class="terms"><b>3-day free trial.</b> Cancel anytime.</p>
+        </div>
+        <button class="tell" type="button" data-share="Want to build a daily habit together?" data-title="Stake" data-status="tell-status" hidden><svg aria-hidden="true"><use href="#send"/></svg>Send to a friend</button>
+        <p class="status" id="tell-status" role="status"></p>
+      </div>
     </section>
   </main>
 
-  <footer class="shell site-footer">
-    <a href="/">White Oak Labs</a>
-    <div class="legal">
-      <a href="privacy.html">Privacy</a>
-      <a href="terms.html">Terms</a>
+  <footer class="foot dark">
+    <div class="wrap">
+      <div><a href="/">White Oak Labs</a></div>
+      <div><div><a href="reading-challenge/">Reading challenge</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></div></div>
     </div>
   </footer>
+
+  <div class="floor" aria-hidden="true"></div>
+  <a class="dock" href="https://apps.apple.com/app/id6821068983">
+    <img src="img/apple-touch-icon.png" alt="" width="43" height="43" loading="lazy">
+    <span><b>Stake</b>3-day free trial</span>
+    <em>Get</em>
+  </a>
 </body>
 </html>
