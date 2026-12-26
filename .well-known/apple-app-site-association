@@ -1,0 +1,23 @@
+{
+  "applinks": {
+    "apps": [],
+    "details": [
+      {
+        "appID": "X47P9YYMNC.com.whiteoaklabs.rivals",
+        "appIDs": [
+          "X47P9YYMNC.com.whiteoaklabs.rivals"
+        ],
+        "paths": [
+          "/rivals/join",
+          "/rivals/join/*"
+        ],
+        "components": [
+          {
+            "/": "/rivals/join*",
+            "comment": "Rivals challenge and league invite links"
+          }
+        ]
+      }
+    ]
+  }
+}

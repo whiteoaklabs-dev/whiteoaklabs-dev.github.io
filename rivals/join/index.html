@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="apple-itunes-app" content="app-id=6822835997" />
+  <title>You're Challenged — Rivals</title>
+  <style>
+    :root {
+      --bg: #0b0e0d;
+      --surface: #141917;
+      --border: #232c28;
+      --lime: #c8ff2e;
+      --lime-ink: #0b0e0d;
+      --text: #f4f7f5;
+      --muted: #9aa7a0;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100svh;
+      background: radial-gradient(circle at 50% -10%, rgba(200, 255, 46, 0.14), transparent 55%), var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Rounded", "SF Pro Display", system-ui, sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 18px;
+    }
+    .card {
+      width: 100%;
+      max-width: 420px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      padding: 32px 24px 26px;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.55);
+      text-align: center;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(200, 255, 46, 0.12);
+      border: 1px solid rgba(200, 255, 46, 0.35);
+      color: var(--lime);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    h1 {
+      margin: 18px 0 8px;
+      font-size: 28px;
+      line-height: 1.12;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    .sub {
+      margin: 0 0 24px;
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.45;
+    }
+    .code-box {
+      background: #0d1210;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px 16px;
+      margin-bottom: 18px;
+    }
+    .code-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+    .code-value {
+      font-family: ui-monospace, "SF Mono", Menlo, monospace;
+      font-size: 32px;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      color: var(--lime);
+      user-select: all;
+      margin-bottom: 14px;
+    }
+    .btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      padding: 15px 18px;
+      border-radius: 15px;
+      font-size: 16px;
+      font-weight: 700;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.12s ease, opacity 0.12s ease;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary {
+      background: var(--lime);
+      color: var(--lime-ink);
+      margin-bottom: 10px;
+    }
+    .btn-secondary {
+      background: #1d2522;
+      color: var(--text);
+      border: 1px solid #2d3833;
+      margin-bottom: 10px;
+    }
+    .btn-copy {
+      background: rgba(200, 255, 46, 0.14);
+      color: var(--lime);
+      border: 1px solid rgba(200, 255, 46, 0.35);
+      padding: 11px 16px;
+      font-size: 14px;
+    }
+    .steps {
+      margin: 18px 0 0;
+      padding: 16px 0 0;
+      border-top: 1px solid var(--border);
+      text-align: left;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.5;
+    }
+    .steps strong { color: var(--text); }
+    .footer {
+      margin-top: 18px;
+      font-size: 12px;
+      color: #6f7c75;
+    }
+    .footer a { color: #8c9b93; text-decoration: none; }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="badge">RIVALS · 1-ON-1 STEP RACES</div>
+    <h1>You've been challenged</h1>
+    <p class="sub">Real Apple Health steps. One live gap. Winner takes the Rivalry Belt.</p>
+
+    <div id="codeBox" class="code-box hidden">
+      <div class="code-label">Invite Code</div>
+      <div id="codeValue" class="code-value"></div>
+      <button id="copyBtn" type="button" class="btn btn-copy">Copy Code</button>
+    </div>
+
+    <a id="openBtn" class="btn btn-primary" href="rivals://">Open in Rivals</a>
+    <a class="btn btn-secondary" href="https://apps.apple.com/app/id6822835997">Download on the App Store</a>
+
+    <div class="steps">
+      <strong>New to Rivals?</strong><br />
+      1. Copy the code above and download Rivals on iPhone.<br />
+      2. Open Rivals, tap <strong>I have an invite code</strong>, and paste it in.
+    </div>
+
+    <div class="footer">
+      White Oak Labs · <a href="/rivals/privacy.html">Privacy</a> · <a href="/rivals/terms.html">Terms</a> · <a href="/rivals/support.html">Support</a>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      var params = new URLSearchParams(window.location.search);
+      var raw = params.get("code") || window.location.hash.replace(/^#/, "") || "";
+      var code = raw.toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 12);
+      var codeBox = document.getElementById("codeBox");
+      var codeValue = document.getElementById("codeValue");
+      var openBtn = document.getElementById("openBtn");
+      var copyBtn = document.getElementById("copyBtn");
+
+      if (code.length >= 4) {
+        codeBox.classList.remove("hidden");
+        codeValue.textContent = code;
+        openBtn.href = "rivals://join/" + encodeURIComponent(code);
+      }
+
+      copyBtn.addEventListener("click", function () {
+        if (!code) return;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(code).then(function () {
+            copyBtn.textContent = "Copied " + code;
+            setTimeout(function () { copyBtn.textContent = "Copy Code"; }, 2200);
+          });
+        } else {
+          var ta = document.createElement("textarea");
+          ta.value = code;
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand("copy");
+          document.body.removeChild(ta);
+          copyBtn.textContent = "Copied " + code;
+          setTimeout(function () { copyBtn.textContent = "Copy Code"; }, 2200);
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
