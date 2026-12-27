@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>You’re invited to Stake</title>
-  <meta name="description" content="Build one small daily habit with a friend on Stake for iPhone.">
+  <title>You’re invited to Deal</title>
+  <meta name="description" content="Build one small daily habit with a friend on Deal for iPhone.">
   <meta name="robots" content="noindex">
   <meta name="theme-color" content="#d9e8dc">
   <meta name="apple-itunes-app" content="app-id=6821068983">
@@ -28,15 +28,15 @@
         web: "https://whiteoaklabs-dev.github.io/stake/join/?c=" + code + (from && "#" + encodeURIComponent(from)),
       };
     })();
-    // Safari's own banner opens the app with the same invite when Stake is installed.
+    // Safari's own banner opens the app with the same invite when Deal is installed.
     if (invite.app) document.querySelector('meta[name="apple-itunes-app"]').content += ", app-argument=" + invite.app;
   </script>
   <link rel="icon" href="../img/icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
   <meta property="og:type" content="website">
-  <meta property="og:site_name" content="Stake">
+  <meta property="og:site_name" content="Deal">
   <meta property="og:title" content="Let’s build a habit together">
-  <meta property="og:description" content="Tap to join me on Stake for iPhone.">
+  <meta property="og:description" content="Tap to join me on Deal for iPhone.">
   <meta property="og:image" content="https://whiteoaklabs-dev.github.io/stake/img/invited.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -47,7 +47,7 @@
 <body class="join">
   <header class="bar">
     <div class="wrap">
-      <a class="brand" href="../"><svg viewBox="236 208 552 606" aria-hidden="true"><path d="M294 411l145 145 291-290" fill="none" stroke="#38947a" stroke-width="108" stroke-linecap="round" stroke-linejoin="round"/><path d="M294 611l145 145 291-290" fill="none" stroke="#141414" stroke-width="108" stroke-linecap="round" stroke-linejoin="round"/></svg>Stake</a>
+      <a class="brand" href="../"><svg viewBox="236 208 552 606" aria-hidden="true"><path d="M294 411l145 145 291-290" fill="none" stroke="#38947a" stroke-width="108" stroke-linecap="round" stroke-linejoin="round"/><path d="M294 611l145 145 291-290" fill="none" stroke="#141414" stroke-width="108" stroke-linecap="round" stroke-linejoin="round"/></svg>Deal</a>
     </div>
   </header>
 
@@ -61,10 +61,10 @@
 
     <div class="steps">
       <div class="step on-phone" id="new">
-        <a class="btn wide" id="get" href="https://apps.apple.com/app/id6821068983">Get Stake</a>
+        <a class="btn wide" id="get" href="https://apps.apple.com/app/id6821068983">Get Deal</a>
         <p class="hint" id="get-hint" role="status">Get the app, then open this link again.</p>
       </div>
-      <a class="btn plain wide on-phone" id="open" href="#" hidden>Open in Stake</a>
+      <a class="btn plain wide on-phone" id="open" href="#" hidden>Open in Deal</a>
 
       <div class="step desk" id="desk" hidden>
         <div id="qr"></div>
@@ -79,7 +79,7 @@
       <p class="hint" id="missing-code" hidden>This link is missing its code. Ask your friend to send it again.</p>
     </div>
 
-    <p class="small"><b>3-day free trial</b>, then $19.99&nbsp;a&nbsp;year or $2.99&nbsp;a&nbsp;month.<br><a href="../">See how Stake works</a></p>
+    <p class="small"><b>3-day free trial</b>, then $19.99&nbsp;a&nbsp;year or $2.99&nbsp;a&nbsp;month.<br><a href="../">See how Deal works</a></p>
   </main>
 
   <footer class="foot">
@@ -98,7 +98,7 @@
       if (from) {
         $("title").textContent = from + " invited you.";
         $("initial").textContent = [...from][0].toLocaleUpperCase();
-        document.title = from + " invited you to Stake";
+        document.title = from + " invited you to Deal";
       }
 
       // Runs inside the tap and finishes at once, before the App Store takes over.
@@ -124,7 +124,7 @@
       const android = /Android/i.test(navigator.userAgent);
       if (android) {
         get.hidden = true;
-        hint.textContent = "Stake is for iPhone. Open this link on one to join.";
+        hint.textContent = "Deal is for iPhone. Open this link on one to join.";
       }
 
       if (!code) {
@@ -161,15 +161,15 @@
       if (android) return;
       open.href = app;
       open.hidden = false;
-      hint.innerHTML = "Your invite is copied for you.<br>In Stake, tap <b>Paste</b>.";
+      hint.innerHTML = "Your invite is copied for you.<br>In Deal, tap <b>Paste</b>.";
 
-      // The App Store can't pass the invite on, so it travels on the clipboard. Stake offers
+      // The App Store can't pass the invite on, so it travels on the clipboard. Deal offers
       // to paste it on its first screen.
       let left = false;
       get.addEventListener("click", () => {
         left = true;
         if (copyNow(web)) hint.classList.add("done");
-        else hint.textContent = "Once it’s installed, come back here and tap Open in Stake.";
+        else hint.textContent = "Once it’s installed, come back here and tap Open in Deal.";
       });
       // Back from the App Store: opening the app is now the next step.
       document.addEventListener("visibilitychange", () => {
